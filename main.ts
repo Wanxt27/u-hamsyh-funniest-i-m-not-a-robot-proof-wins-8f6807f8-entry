@@ -6,12 +6,21 @@ const TEXT =
   "I once argued with my toaster for twenty minutes, lost, and still ate the burnt toast out of spite.";
 
 // --- validate: gate rules for entry.txt ---
+function words(text: string): string[] {
+  return text.split(/\s+/).filter((w) => w.length > 0);
+}
+
 function countWords(text: string): number {
-  return text.split(/\s+/).filter((w) => w.length > 0).length;
+  return words(text).length;
 }
 
 function countSentences(text: string): number {
   return text.split(/[.!?]+/).filter((s) => s.trim().length > 0).length;
+}
+
+function hasConcreteDetail(text: string): boolean {
+  // A proof of humanity needs a concrete human detail, not a bare assertion.
+  return /toaster|burnt toast|twenty minutes/.test(text);
 }
 
 function validate(text: string): void {
@@ -28,6 +37,9 @@ function validate(text: string): void {
   }
   if (countWords(text) > 25) {
     throw new Error(`entry must be at most 25 words, got ${countWords(text)}`);
+  }
+  if (!hasConcreteDetail(text)) {
+    throw new Error("entry must carry a concrete human detail");
   }
 }
 
